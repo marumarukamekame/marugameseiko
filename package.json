@@ -8,6 +8,7 @@
     "start": "node server.mjs",
     "preview": "node server.mjs",
     "blog:build": "node scripts/build-blog.mjs",
-    "blog:validate": "node scripts/build-blog.mjs --check"
+    "blog:validate": "node scripts/build-blog.mjs --check",
+    "blog:admin": "node scripts/local-blog-admin.mjs"
   }
 }
