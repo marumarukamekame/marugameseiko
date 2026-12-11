@@ -1,0 +1,52 @@
+name: Scheduled health blog publishing
+on:
+  schedule:
+    - cron: '17 0 * * 1' # Monday 09:17 JST; execution may be delayed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: health-blog-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publish approved due articles
+        run: node scripts/publish-scheduled.mjs
+      - name: Rebuild blog and validate
+        run: npm run blog:build
+      - name: Commit generated site and article statuses
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/blog/posts assets/js/blog-posts.js blog
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish reviewed scheduled health blog articles"
+            git push
+          fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
