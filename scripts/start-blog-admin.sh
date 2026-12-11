@@ -35,7 +35,14 @@ if ! gh api /repos/marumarukamekame/marugameseiko --jq .full_name >/dev/null 2>&
   echo "対象リポジトリの読み取り権限を確認できません。"
   exit 1
 fi
-echo "ログイン確認: $LOGIN"
+CAN_PUSH="$(gh api /repos/marumarukamekame/marugameseiko --jq '.permissions.push' 2>/dev/null || echo false)"
+if [[ "$CAN_PUSH" != "true" ]]; then
+  echo "現在のGitHubアカウント ($LOGIN) は閲覧のみで、記事の承認・予約に必要な書き込み権限がありません。"
+  echo "リポジトリ所有者 marumarukamekame に、Settings → Collaborators → Add people から $LOGIN を招待してもらい、招待を承諾してください。"
+  echo "その後このスクリプトを再実行してください。"
+  exit 1
+fi
+echo "ログイン確認: $LOGIN（書き込み権限あり）"
 echo "ブラウザで次のURLを開いてください:"
 echo "  http://127.0.0.1:4187/admin/"
 echo "このターミナルを閉じると、管理画面は停止します。予約公開処理は停止しません。"
