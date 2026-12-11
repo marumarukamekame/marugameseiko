@@ -1,10 +1,6 @@
 name: AI health draft generator
 on:
-  push:
-    paths:
-      - 'content/blog/ai-topics.json'
-  schedule:
-    - cron: '35 0 * * 3'
+  # GitHub Models API retired in July 2026. Manual-only until a supported provider is configured.
   workflow_dispatch:
 
 permissions:
