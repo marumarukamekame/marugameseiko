@@ -9,7 +9,7 @@ const files = (await readdir(contentDir)).filter((file) => file.endsWith(".json"
 const posts = await Promise.all(files.map(async (file) => JSON.parse(await readFile(path.join(contentDir, file), "utf8"))));
 const forbidden = ["必ず治る", "絶対に改善する", "これだけで病気を防げる", "薬は必要ない", "病院へ行く必要はない"];
 for (const post of posts) {
-  if (!/^[a-z0-9-]+$/.test(post.slug) || !["draft", "published"].includes(post.status)) throw new Error(`Invalid slug/status: ${post.slug}`);
+  if (!/^[a-z0-9-]+$/.test(post.slug) || !["draft", "approved", "published"].includes(post.status)) throw new Error(`Invalid slug/status: ${post.slug}`);
   if (!categoryNames.has(post.category)) throw new Error(`Unknown category: ${post.category}`);
   if (!["awaiting-file", "ready"].includes(post.imageStatus)) throw new Error(`Invalid imageStatus: ${post.slug}`);
   if (!post.imageFilename || !/^[^/]+\.(?:jpe?g|png|webp|avif)$/i.test(post.imageFilename)) throw new Error(`Invalid imageFilename: ${post.slug}`);
