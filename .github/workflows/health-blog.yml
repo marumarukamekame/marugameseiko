@@ -1,7 +1,7 @@
 name: Scheduled health blog publishing
 on:
   schedule:
-    - cron: '17 0 * * 1' # Monday 09:17 JST; execution may be delayed
+    - cron: '0 23 * * *' # Every day 08:00 JST (23:00 UTC previous day); execution may be delayed
   workflow_dispatch:
 
 permissions:
