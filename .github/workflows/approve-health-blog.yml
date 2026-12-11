@@ -28,9 +28,8 @@ jobs:
       - name: Approve only new reviewed articles from merged PR
         env:
           REVIEWED_BY: ${{ github.event.pull_request.merged_by.login }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
-        run: node scripts/approve-merged-posts.mjs "$BASE_SHA" "$MERGE_SHA"
+        run: node scripts/approve-merged-posts.mjs "$MERGE_SHA"
       - name: Validate site
         run: npm run blog:validate
       - name: Commit approval marker
