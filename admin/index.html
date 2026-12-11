@@ -10,13 +10,13 @@
 <p class="lead">ChatGPTが作成した記事案は、GitHubの確認画面（プルリクエスト）に保存されます。記事を確認した後に「Merge pull request」を押すと承認となり、予約日時以降の定期実行で公開されます。<strong>外部AI APIや新しい有料サービスは使いません。</strong></p>
 <div class="grid">
 <section class="card"><p class="tag">01　未承認の原稿</p><h2>承認待ちの記事</h2><p>ChatGPTが提出した記事を開き、医学的表現・参考文献・画像・予約日時を確認してください。</p><a class="action" href="https://github.com/marumarukamekame/marugameseiko/pulls?q=is%3Apr+is%3Aopen+head%3Ahealth-blog-draft%2F" target="_blank" rel="noopener noreferrer">記事を確認・承認する</a></section>
-<section class="card"><p class="tag">02　予約公開待ち</p><h2>承認済み記事</h2><p>承認されたJSON原稿を確認できます。承認が終わった記事だけが、指定された日以降に公開されます。</p><a class="action secondary" href="https://github.com/marumarukamekame/marugameseiko/tree/main/content/blog/posts" target="_blank" rel="noopener noreferrer">予約記事の保存先を見る</a></section>
+<section class="card"><p class="tag">02　予約公開待ち</p><h2>承認済み記事</h2><p>承認されたJSON原稿を確認できます。承認が終わった記事だけが、指定日時以降の毎朝8時（日本時間）の定期実行時に公開されます。</p><a class="action secondary" href="https://github.com/marumarukamekame/marugameseiko/tree/main/content/blog/posts" target="_blank" rel="noopener noreferrer">予約記事の保存先を見る</a></section>
 <section class="card"><p class="tag">03　公開状況</p><h2>公開済み記事</h2><p>実際に公開されている健康ブログを確認します。公開処理の実行記録も確認できます。</p><a class="action secondary" href="/marugameseiko/blog/">公開ブログを見る</a><p><a href="https://github.com/marumarukamekame/marugameseiko/actions/workflows/health-blog.yml" target="_blank" rel="noopener noreferrer">自動投稿の実行履歴</a></p></section>
 </div>
 <section class="card"><h2>承認の手順</h2>
 <div class="step"><span class="num">1</span><div>「記事を確認・承認する」で承認待ちの記事を開きます。</div></div>
 <div class="step"><span class="num">2</span><div>記事の本文・出典・画像・公開予定日をチェックします。必要なら修正を依頼します。</div></div>
 <div class="step"><span class="num">3</span><div>問題がなければ GitHub の<strong>「Merge pull request」</strong>を押して承認します。</div></div>
-<div class="step"><span class="num">4</span><div>GitHub Actionsが原稿を予約公開待ちに変更し、設定された投稿日時以降にサイトへ公開します。</div></div></section>
+<div class="step"><span class="num">4</span><div>GitHub Actionsが原稿を予約公開待ちに変更し、指定日時を過ぎた記事だけを毎朝8時の実行でサイトへ公開します。</div></div></section>
 <p class="note"><strong>重要：</strong>このページ自体にはログイン・編集機能を実装していません。承認はGitHubのログイン済み画面で行います。承認待ちの原稿は公開ブログには表示されません。ただしGitHubリポジトリは公開リポジトリのため、プルリクエスト自体は第三者が閲覧できる場合があります。自動処理はGitHub Actionsの実行時刻が遅れる場合があり、秒単位の定刻公開は保証されません。</p>
 </main></body></html>
