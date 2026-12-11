@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "walking-habit",
+    "category": "運動",
+    "topic": "無理のない歩行習慣",
+    "source": {
+      "title": "厚生労働省 身体活動・運動の推進",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/undou/index.html"
+    },
+    "facts": [
+      "日常の身体活動を増やし座りっぱなしを減らす。",
+      "体調や年齢に応じ無理なく取り入れる。"
+    ]
+  },
+  {
+    "slug": "sleep-care",
+    "category": "睡眠",
+    "topic": "睡眠と休養を見直す",
+    "source": {
+      "title": "厚生労働省 睡眠対策",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/suimin/index.html"
+    },
+    "facts": [
+      "睡眠の必要量には個人差がある。",
+      "長引く不眠や日中の強い眠気は医療機関に相談する。"
+    ]
+  },
+  {
+    "slug": "sitting-time",
+    "category": "予防・セルフケア",
+    "topic": "座り続ける時間を減らす",
+    "source": {
+      "title": "厚生労働省 身体活動・運動ガイド2023",
+      "url": "https://kennet.mhlw.go.jp/information/information/policy/p-005.html"
+    },
+    "facts": [
+      "長時間の座位を避ける工夫が推奨される。",
+      "運動制限中の人は医師の個別指示を優先する。"
+    ]
+  }
+]
