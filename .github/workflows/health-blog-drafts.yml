@@ -1,11 +1,7 @@
 name: 健康ブログ下書き作成
 
 on:
-  schedule:
-    # UTC。曜日・時刻はこの3行を編集して変更できます。
-    - cron: "0 0 * * 1"
-    - cron: "0 0 * * 3"
-    - cron: "0 0 * * 5"
+  # Legacy OpenAI API (may be billed); manual-only to prevent unexpected scheduled API use.
   workflow_dispatch:
     inputs:
       category:
