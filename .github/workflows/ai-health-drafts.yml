@@ -1,5 +1,8 @@
 name: AI health draft generator
 on:
+  push:
+    paths:
+      - 'content/blog/ai-topics.json'
   schedule:
     - cron: '35 0 * * 3'
   workflow_dispatch:
