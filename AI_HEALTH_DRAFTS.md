@@ -1,6 +1,15 @@
-# AI健康ブログの自動草稿作成
-毎週水曜09:35（日本時間）にGitHub Modelsを使って、選定済みテーマから1本だけ草稿を作成します。記事はstatus=draftで保存され、**自動公開されません**。
-テーマは content/blog/ai-topics.json に登録されています。出典の原文照合はAIではなく編集担当者が行います。AIが公的資料を直接閲覧するわけではありません。
-手動実行は Actions → AI health draft generator → Run workflow です。
-草稿を確認し、本文と参照先を照合し、画像を配置した後、sourcesのcheckedAt、reviewedBy、reviewedAt、scheduledAt（+09:00）を記入してstatus=approvedにすれば予約投稿機構が扱います。
-GitHub Modelsの提供状況、アクセス権、無料枠によりAI実行が失敗する場合があります。課金設定は変更していません。
+# 健康ブログ運用方法（更新案内）
+
+外部AI APIを利用する古い説明は終了しました。現在は **ChatGPTの定期実行で原稿を作成し、GitHub Pull Requestで確認・承認して予約投稿する方式**です。
+
+現在の詳細マニュアル: [BLOG_EDITOR_GUIDE.md](BLOG_EDITOR_GUIDE.md)
+
+管理ページ: https://marumarukamekame.github.io/marugameseiko/admin/
+
+- 原稿作成：毎週水曜09:35（JST） ChatGPT定期実行
+- 内容確認・承認：GitHub PRの「Merge pull request」
+- 公開：毎週月曜09:17（JST） GitHub Actions
+- 外部AI API：使用しない
+- 新規有料サービス：契約しない
+
+※ChatGPT定期実行からGitHubのPull Request作成まで自動連携されるかは初回実行で確認が必要です。予約公開の遅延・失敗の可能性があるため、GitHub Actionsの履歴も確認してください。
