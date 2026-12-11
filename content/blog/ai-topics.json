@@ -37,5 +37,18 @@
       "長時間の座位を避ける工夫が推奨される。",
       "運動制限中の人は医師の個別指示を優先する。"
     ]
+  },
+  {
+    "slug": "healthy-daily-routine",
+    "category": "運動",
+    "topic": "毎日の生活のなかで歩く時間を少しずつ増やす工夫",
+    "source": {
+      "title": "厚生労働省 身体活動・運動の推進",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/undou/index.html"
+    },
+    "facts": [
+      "日常生活の身体活動も健康づくりの対象となる。",
+      "体調に合わせて無理なく取り組み、痛みや息苦しさが出る場合は中止する。"
+    ]
   }
 ]
