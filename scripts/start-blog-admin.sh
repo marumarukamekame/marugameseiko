@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ "$(uname -s)" != "Darwin" ]]; then
+  echo "この補助スクリプトはMac用です。Windows等ではnpm run blog:adminを使用してください。"
+  exit 1
+fi
+echo "いざ横浜 | ブログ管理画面の起動確認"
+echo
+if ! command -v node >/dev/null 2>&1; then
+  echo "Node.jsが見つかりません。https://nodejs.org/ からNode.js 22以上をインストールしてください。"
+  exit 1
+fi
+NODE_MAJOR="$(node -p "process.versions.node.split('.')[0]")"
+if (( NODE_MAJOR < 22 )); then
+  echo "Node.jsが古いです（現在: $(node --version)）。Node.js 22以上が必要です。"
+  exit 1
+fi
+if ! command -v gh >/dev/null 2>&1; then
+  echo "GitHub CLIが見つかりません。https://cli.github.com/ からMac版をインストールしてください。"
+  echo "Homebrewを既に利用している場合は brew install gh でも導入できます。"
+  exit 1
+fi
+if ! gh auth status >/dev/null 2>&1; then
+  echo "GitHubの認証が必要です。次のコマンドを実行してください: gh auth login"
+  echo "認証後、もう一度このスクリプトを実行してください。"
+  exit 1
+fi
+LOGIN="$(gh api /user --jq .login 2>/dev/null || true)"
+if [[ -z "$LOGIN" ]]; then
+  echo "GitHub認証を確認できませんでした。gh auth login を実行してください。"
+  exit 1
+fi
+if ! gh api /repos/marumarukamekame/marugameseiko --jq .full_name >/dev/null 2>&1; then
+  echo "対象リポジトリの読み取り権限を確認できません。"
+  exit 1
+fi
+echo "ログイン確認: $LOGIN"
+echo "ブラウザで次のURLを開いてください:"
+echo "  http://127.0.0.1:4187/admin/"
+echo "このターミナルを閉じると、管理画面は停止します。予約公開処理は停止しません。"
+echo
+node scripts/local-blog-admin.mjs
